@@ -24,10 +24,13 @@ echo "running subject ${SUBJECT_ID}"
         echo "No anatomical image found for ${SUBJECT_ID}"
         exit 1
     fi
+for MASK_PATH in mpfc_2009_masks/*.nii.gz; do
 
+    MASK=$(basename "$MASK_PATH")
+	echo "mask ${MASK}"
     antsApplyTransforms \
         -d 3 \
-        -i "searchlight_masks/${MASK}" \
+        -i "mpfc_2009_masks/${MASK}" \
         -r "$REF" \
         -t "$XFM" \
         -o "./transformed_masks/sub-${SUBJECT_ID}/${MASK}" \
@@ -39,5 +42,5 @@ echo "running subject ${SUBJECT_ID}"
         -r ../../R01-fmri/fmriprep_pepolar/sub-${SUBJECT_ID}/ses-3/func/sub-${SUBJECT_ID}_ses-3_task-StimExposure_run-1_space-T1w_boldref.nii.gz \
         -o ./transformed_masks/sub-${SUBJECT_ID}/roi_t/${MASK} \
         -n NearestNeighbor
-
+done
 done

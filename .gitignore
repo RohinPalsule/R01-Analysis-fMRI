@@ -9,3 +9,5 @@
 FuncCon/nilearn_cache/
 GLM/test_glm.ipynb
 *.json
+RSA/mpfc*
+RSA/ROI_RSA/

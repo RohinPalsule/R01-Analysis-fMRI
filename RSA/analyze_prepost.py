@@ -49,8 +49,7 @@ def analyze_prepost(npz_name:str="rsa_results.npz"):
 
     subjects = len(subject_list)
 
-    masks = ['l_lo','r_lo','l_erc','r_erc','l_tpo','r_tpo','l_hip','r_hip',
-            'l_put','r_put']
+    masks = ['l_10m','r_10m','l_10p_anterior_ba','r_10p_anterior_ba','l_10r','r_10r','l_11m','r_11m','l_14c','r_14c','l_14r','r_14r','l_24','r_24','l_25','r_25','l_32pl','r_32pl']
 
     betaseries = ['new_prepost']
     thisbeta = betaseries[betas]

@@ -28,7 +28,7 @@ if masktype == 'jROIS':
 elif masktype == 'fsROIS':
 	masks = ['l_erc','r_erc','l_lo','r_lo','l_tpo','r_tpo','l_put','r_put','l_hip','r_hip']
 elif masktype == 'mpfcROIS':
-	masks = ['l_mid_ba','r_mid_ba','l_10m','r_10m','l_10p_anterior_ba','r_10p_anterior_ba','l_10r','r_10r','l_11m','r_11m','l_14c','r_14c','l_14r','r_14r','l_24','r_24','l_25','r_25','l_32pl','r_32pl','l_posterior_ba','r_posterior_ba']
+	masks = ['l_10m','r_10m','l_10p_anterior_ba','r_10p_anterior_ba','l_10r','r_10r','l_11m','r_11m','l_14c','r_14c','l_14r','r_14r','l_24','r_24','l_25','r_25','l_32pl','r_32pl']
 elif masktype == 'grpROI':
 	masks = ['search_l_put_dilD_3.45mm','search_l_hip_dilD_3.45mm']
 	
@@ -52,7 +52,7 @@ for mask in masks:
 		elif masktype == 'fsROIS':
 			rsamask = subjdir+'/roi_t/%s.nii.gz'%(mask)
 		elif masktype == 'mpfcROIS':
-			rsamask = subjdir+'/../pfc_drawn_MS/%s.nii.gz'%(mask)
+			rsamask = subjdir+'/roi_t/%s_space-MNI152NLin2009cAsym.nii.gz'%(mask)
 		elif masktype == 'grpROI':
 			rsamask = subjdir+'/roi_t/%s.nii.gz'%(mask)
 

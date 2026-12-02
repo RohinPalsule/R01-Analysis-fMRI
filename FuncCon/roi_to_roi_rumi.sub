@@ -8,10 +8,10 @@
 #SBATCH --mem=32G
 #SBATCH --output=slurm-%A_%a.out
 #SBATCH --error=slurm-%A_%a.err
-#SBATCH --array=1-12
+#SBATCH --array=1-24
 
 # 9/7/26 RL: created
-# 9/17/26 RL: removing global signal confounds (global_signal and global_signal_power2), changed file path for filt confound
+# 9/17/26 RL: removing global signal confounds (global_signal and global_signal_power2), changed file path for where filt confounds are located
 
 SUBS=($(cat sublist_rumi.txt))
 SUB_ID=${SUBS[$SLURM_ARRAY_TASK_ID-1]}

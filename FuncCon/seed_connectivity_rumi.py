@@ -1,5 +1,5 @@
-#last edited: 8/31/26 RL
 #8/31/26 RL: a script that runs a seed-to-voxel func con between left HC and gm. edited so it uses all blocks of study phase, does not split early vs. late.
+#11/2/26 RL: changed confound file path
 
 #FuncCon
 import os
@@ -17,20 +17,26 @@ import pandas as pd
 
 class SeedConnectivity():
     def __init__(self,sub_id:int=5159,bold_path:str='../../R01-fmri/fmriprep_pepolar/',seed_region:str="Hippocampus"):
+        
         self.ID = sub_id
+        
         self.func_filename = os.path.join(bold_path,f'sub-{self.ID}','ses-3','func',f'sub-{self.ID}_ses-3_task-StudyGW_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz') #8/26/26 RL: RP changed so i changed to match
 
-        # Need to deside what we want to use as confounds
-        self.confound_filename = os.path.join(bold_path,f'sub-{self.ID}','ses-3','func',f'sub-{self.ID}_ses-3_task-StudyGW_desc-confounds_timeseries_filtered.tsv')
+        # finds confound file (makes sure path is correct)
+        self.confound_filename = os.path.join('results', 'filt_confounds_rumi', f'sub-{self.ID}_ses-3_task-StudyGW_desc-confounds_timeseries_filtered.tsv')
 
         # THIS IS THE PCC FROM THE TUTORIAL, NEED TO CHANGE
         self.seed_sphere_coords = [(0, -52, 18)]
 
+        #output
         self.output_dir = Path.cwd() / "results" / "plot_seed_to_voxel_correlation_allblocks_rumi" #8/31/26 RL: modified output folder name
         self.output_dir.mkdir(exist_ok=True, parents=True)
+        
         self.seed_region=seed_region
+
         print(f"Output will be saved to: {self.output_dir}")
         print(f"Running seed for {self.seed_region}. Make sure coordinates are correct!")
+
     
     def make_events_df(self):
         """
@@ -119,7 +125,7 @@ class SeedConnectivity():
         Need to adjust all hyperparameters + add mask (mask_img=)
         """
         if region == "gm":
-            mask_img = f"MNI_masks/sub-{self.ID}_b_gray_dilD_3.45mm.nii.gz" #8/26/26 RL: RP changed so i matched him
+            mask_img = f"MNI_masks/sub-{self.ID}_b_gray_dilD_3.45mm.nii.gz" #8/26/26 RL: changed name. these are located in MNI_masks
         elif region == "OFC":
             data = datasets.fetch_atlas_harvard_oxford("cort-maxprob-thr25-2mm")
             OFC = image.math_img("img == 33", img=data.maps)
