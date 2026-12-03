@@ -11,3 +11,4 @@ GLM/test_glm.ipynb
 *.json
 RSA/mpfc*
 RSA/ROI_RSA/
+*.tsv
