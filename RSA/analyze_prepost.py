@@ -55,7 +55,7 @@ def analyze_prepost(npz_name:str="rsa_results.npz"):
     thisbeta = betaseries[betas]
 
     roi_rsa_result = [[] for _ in masks]    # directory from which we are working
-
+    sublist_order = []
     dir = os.getcwd()
 
     rsa_dir = os.path.join(".","ROI_RSA")
@@ -123,15 +123,20 @@ def analyze_prepost(npz_name:str="rsa_results.npz"):
             # Averages each bin per participant where each mean is per edge bin
             subdata = [np.mean(simdata[0]),np.mean(simdata[1]), np.mean(simdata[2]),np.mean(simdata[3]),np.mean(simdata[4])]
             maskdata.append(subdata)
+            sublist_order.append(subject_list[s])
 
-            # Adds to roi_rsa LofL where each m is the mask label
-            roi_rsa_result[m] = maskdata
+        # Adds to roi_rsa LofL where each m is the mask label
+        roi_rsa_result[m] = maskdata
 
     # Saves RSA structure as an npz
     np.savez(
         os.path.join(rsa_dir,npz_name),
         data=roi_rsa_result,
         mask_names=masks
+    )
+    np.savez(
+        os.path.join(rsa_dir,'rsa_subject_list.npz'),
+        data=sublist_order
     )
 
 if __name__ == "__main__":
